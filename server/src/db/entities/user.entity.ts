@@ -1,7 +1,7 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, JoinTable, ManyToMany, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Role } from "./role.entity.js";
 
-
-@Entity({})
+@Entity()
 export class UserEntity{
     @PrimaryGeneratedColumn('uuid')
     id: string;
@@ -21,8 +21,13 @@ export class UserEntity{
     @Column({type: "varchar"})
     password: string;
 
-    @Column({type: "varchar", nullable: false, default: "customer"})
-    role: string;
+    @ManyToMany(() => Role, (role) => role.users)
+    @JoinTable()
+    roles: Role[];
+
+    // @ManyToOne(() => Role, (role) => role.id)
+    // @JoinColumn({ name: 'role_id' })
+    // role: Role;
 
     @Column()
     city: string;

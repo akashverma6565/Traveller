@@ -1,6 +1,6 @@
 import { Module } from "@nestjs/common";
 import { TypeOrmModule } from "@nestjs/typeorm";
-
+import { RolesModule } from "../roles/roles.module.js";
 
 @Module({
     imports: [
@@ -13,7 +13,7 @@ import { TypeOrmModule } from "@nestjs/typeorm";
       database: 'traveller',
       autoLoadEntities:true,
       synchronize: true,
-    }),
+    })
   ],
 })
 export class DbModule{}

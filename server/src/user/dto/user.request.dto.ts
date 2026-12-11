@@ -3,7 +3,7 @@ import { IsEmail, IsNotEmpty, IsOptional, IsString, Length, Min, MinLength } fro
 export class CreateUserDto {
   @IsString({message: 'Please enter valid first name'})
   @IsNotEmpty({message: 'Please enter first name'})
-  @MinLength(3, {message: 'Please enter valid name'})
+  @MinLength(3, {message: 'Please enter valid name'}) 
   first_name: string; 
   
   @IsString({message: 'Please enter valid first name'})

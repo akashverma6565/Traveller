@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import { UserRepository } from "../db/repositories/usesr.repository.js";
+import { UserRepository } from "../db/repositories/user.repository.js";
 import { CreateUserDto } from "./dto/user.request.dto.js";
 
 
@@ -7,8 +7,9 @@ import { CreateUserDto } from "./dto/user.request.dto.js";
 export class UserService {
     constructor(private readonly userRepository: UserRepository) {}
 
-    create(data: CreateUserDto) {
+    create(data: any) {
         console.log('payload with hassed password', data)
+        
         return this.userRepository.create(data);
     }
 
